@@ -1,4 +1,3 @@
-
 ---
 import Navigation from "./Navigation.astro";
 import Footer from "./Footer.astro";
@@ -11,10 +10,12 @@ interface Props {
 }
 
 const {
-  title = "Engineering Archive | Software & Data",
+  title = "Mohamed Sofiene Kadri | Software, Data & AI Engineer",
   description =
-    "Software engineering, data engineering, machine learning and computer vision portfolio.",
+    "Software engineer with a background in electrical engineering, computer vision and machine learning. Building software systems, data pipelines and intelligent applications.",
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -22,12 +23,27 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content={description}
-    />
-    <meta name="theme-color" content="#101310" />
+
+    <!-- Primary metadata -->
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Browser appearance -->
+    <meta name="theme-color" content="#101310" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mohamed Sofiene Kadri" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X sharing -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
   </head>
 
   <body>
